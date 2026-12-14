@@ -1,0 +1,13 @@
+{
+  "name": "@sanctuary-cast/kernel",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Event bus, RPC, clock, logger, Result, config loader. Depends only on contracts.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@sanctuary-cast/contracts": "workspace:*"
+  }
+}

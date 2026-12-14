@@ -1,0 +1,16 @@
+{
+  "name": "@sanctuary-cast/scripture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Explicit reference parser and context tracker (ref), book/alias/versification tables (data).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./ref": "./src/ref/index.ts",
+    "./data": "./src/data/index.ts"
+  },
+  "dependencies": {
+    "@sanctuary-cast/contracts": "workspace:*",
+    "@sanctuary-cast/kernel": "workspace:*"
+  }
+}
