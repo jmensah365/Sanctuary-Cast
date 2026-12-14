@@ -42,6 +42,7 @@ Sanctuary Cast (working name) is a local-first desktop app that listens to a liv
 | [0011](adr/0011-scene-ordering-and-layout.md) | Scene ordering by version; pagination in a layout renderer | Accepted |
 | [0012](adr/0012-context-owned-by-service.md) | Passage context and lock are owned by `service` | Accepted |
 | [0013](adr/0013-audio-status-and-frame-backpressure.md) | Audio status over the control channel; frames through a bounded ring | Accepted |
+| [0014](adr/0014-mac-ready-windows-first.md) | Mac-ready code, Windows-only packaging for now | Accepted |
 
 ## Keeping these docs useful
 

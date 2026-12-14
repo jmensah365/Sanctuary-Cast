@@ -9,7 +9,7 @@
 Capture lived inside the whisper sidecar, so a cloud adapter had no audio, a Twi engine beside English would open the device twice, a warm local fallback behind the cloud engine was impossible, and recording fixtures needed a separate tool. Shipping a Python runtime in the sidecar also meant a large bundle, slow starts and antivirus false positives.
 
 ## Decision
-- Add an `AudioSource` port: WASAPI capture, Silero VAD, level meter and optional recording to disk. It opens the device once and fans PCM frames out to every running `AsrEngine`.
+- Add an `AudioSource` port: miniaudio capture (WASAPI on Windows, Core Audio on macOS), Silero VAD, level meter and optional recording to disk. It opens the device once and fans PCM frames out to every running `AsrEngine`.
 - It runs in the native sidecar. Local engines in the sidecar read frames directly; Node-side engines (cloud) read a length-prefixed frame stream over a local named pipe.
 - Main supervises the sidecar over stdio with JSON lines for control and health only (`start`, `stop`, `health`, `metrics`). Segments, levels and frames go to the engine worker over the named pipe.
 - The production sidecar is C++ only (whisper.cpp, ONNX Runtime, sherpa-onnx). Python is allowed only in `tools/eval`.

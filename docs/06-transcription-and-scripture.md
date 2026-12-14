@@ -6,7 +6,7 @@ The audio source turns the room into frames, the transcript module turns frames 
 
 ## Audio source
 
-1. **Capture.** `AudioSource` in the C++ sidecar opens the chosen input once (a line feed from the mixer preferred over a room mic; the church's mixer is not yet known) at 16 kHz mono, through WASAPI.
+1. **Capture.** `AudioSource` in the C++ sidecar opens the chosen input once (a line feed from the mixer preferred over a room mic; the church's mixer is not yet known) at 16 kHz mono, through miniaudio (WASAPI on Windows, Core Audio on macOS).
 2. **VAD.** Silero VAD marks speech on each frame.
 3. **Fan-out.** Frames go to every running engine: local engines inside the sidecar directly, and Node-side engines (the cloud adapter) over a local named pipe as a length-prefixed frame stream. The pipe is fed from a bounded ring buffer (about 5 s) on its own thread: when the engine worker falls behind, the oldest frames are dropped and counted in `asr.metrics`, and capture never blocks. Engines never open the device themselves, so English and Twi engines, or a local engine kept warm behind the cloud one, can run together.
 4. **Level and recording.** The source reports `audio.level` (10 per second) and `audio.status` (no signal, device lost) and can record to a WAV file for the fixture corpus and replay.

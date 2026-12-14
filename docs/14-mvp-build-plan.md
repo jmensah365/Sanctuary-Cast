@@ -66,7 +66,7 @@ Step 4 (Twi recording test, M0c) runs in parallel with everything and does not b
 1. Create the repo with pnpm workspaces (`node-linker=hoisted`); Node LTS, TypeScript strict mode, one shared `tsconfig`. Start with the day-one packages only; Turborepo is optional.
 2. Add Vitest, ESLint, Prettier and `dependency-cruiser` with the layer rules, applied per module folder (pure folders may import only `contracts` and `kernel`).
 3. Add `docs/` (this folder) and `docs/adr/`.
-4. Set up GitHub Actions on `windows-latest`: install, lint, type-check, test.
+4. Set up GitHub Actions on `windows-latest` and `macos-latest`: install, lint, type-check, test (the installer is built on Windows only).
 5. Add a download script with checksums for audio fixtures and models; nothing large in Git history.
 6. Build a throwaway Electron app that loads `better-sqlite3`, package it with electron-builder (NSIS, per-user) and run it on the reference laptop.
 
@@ -222,7 +222,7 @@ Follow the go/no-go list in [07-lyrics-and-twi.md](07-lyrics-and-twi.md) for Asa
 **Delivers:** the spike turned into a supervised, swappable engine fed by a shared audio source. **Covers:** FR-10, FR-11, FR-12, FR-13, FR-14, FR-16, US-44, ADR 0008. **Packages:** `sidecars/asr-server`, `asr` (`transcript/`, `sidecar-client/`).
 
 1. Define the control protocol (JSON lines over stdio: `start`, `stop`, `health`, `metrics`, configuration, and upward `audio.status`, `audio.level`, local engine status) and the data protocol (segments and length-prefixed frames over a named pipe) in `contracts`.
-2. Build `AudioSource` in the C++ sidecar: WASAPI capture, VAD, level, optional recording, frame fan-out through a bounded ring (about 5 s) that drops the oldest frames and counts them, never blocking capture.
+2. Build `AudioSource` in the C++ sidecar (CMake, builds on Windows and macOS): miniaudio capture (WASAPI on Windows, Core Audio on macOS), VAD, level, optional recording, frame fan-out through a bounded ring (about 5 s) that drops the oldest frames and counts them, never blocking capture.
 3. Harden the default engine from ADR 0005: 8 s segment cap, partials every 700 ms with revisions, 1 s overlap, the initial prompt with book names (Whisper family).
 4. Build `asr/sidecar-supervisor` (main: spawns and supervises the sidecar, relays status and level, turns `audio.config.changed` into commands) and `asr/sidecar-stream` (engine worker: reads the pipe, re-attaches after a worker restart) behind `AsrEngine`.
 5. Build `asr/transcript` in the engine worker: sessions over one or more engines, rolling buffer, `transcript.partial` and `transcript.final` events, partials logged at the source.
@@ -247,7 +247,7 @@ Follow the go/no-go list in [07-lyrics-and-twi.md](07-lyrics-and-twi.md) for Asa
 **Delivers:** the app degrades gracefully. **Covers:** US-42, US-43, FR-15, NFR-09. **Packages:** `asr` (`cloud/`), console UI.
 
 1. Show the real-time-factor warning when it stays above 0.8 for 30 s, with "smaller model" and "use cloud" actions.
-2. Build the Deepgram adapter behind `AsrEngine`, reading the frame stream; off by default; key stored in Windows Credential Manager.
+2. Build the Deepgram adapter behind `AsrEngine`, reading the frame stream; off by default; key stored with Electron `safeStorage` (works on Windows and macOS).
 3. While cloud is primary, keep the local engine running on the same frames; switch back automatically when the network drops; show an offline badge.
 4. Test with the network unplugged.
 

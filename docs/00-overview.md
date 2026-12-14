@@ -2,7 +2,7 @@
 
 Sanctuary Cast (working name) is a local-first desktop app that listens to a live service and puts the right verse, lyric or slide on screen, with the operator always in control. It takes ideas from Pewbeam's feature set but has its own name, look and code. This spec turns the earlier build plan and the Twi song note into module contracts that let the app grow without each new feature touching every other.
 
-**Platform.** Windows 10/11 (x64) only at first; macOS comes after Phase 3 or when needed. **Audience.** One church, so there is no multi-tenant design. **Language.** Sermons are preached primarily in English; worship is sung in English and Twi (Asante, Akuapem and Fante).
+**Platform.** Windows 10/11 (x64) is the target. The code stays Mac-ready (cross-platform audio, CMake sidecar, a macOS CI job), but a signed Mac installer waits until it is needed ([ADR 0014](adr/0014-mac-ready-windows-first.md)). **Audience.** One church, so there is no multi-tenant design. **Language.** Sermons are preached primarily in English; worship is sung in English and Twi (Asante, Akuapem and Fante).
 
 **Scope by phase.** Phase 1 covers explicit verse detection, the operator queue, one output screen, crash-safe live state and a manual song library (M4b), so the church can run whole services from this app. Phase 2 adds paraphrase detection, stage display, timers and a livestream output for vMix (the church streams to YouTube with Iriun webcams and vMix). Phase 3 adds NDI, English and Twi lyric following, AI slides and the companion app.
 

@@ -39,7 +39,7 @@ The two biggest risks are live accuracy (English sermons and sung Twi) and conte
 | Question | Answer | What it changes |
 | --- | --- | --- |
 | Product name | "Sanctuary Cast" stays a placeholder for now | Nothing yet; keep the name in one constant and the app manifest so a rename is cheap |
-| Target platforms | Windows only first | Build, test and package for Windows 10/11 x64; macOS is a later milestone (see [10-roadmap.md](10-roadmap.md)) |
+| Target platforms | Windows first, Mac-ready | Package and support Windows 10/11 x64. Keep the code portable and build and test on macOS in CI; a signed, notarized Mac installer waits until needed ([ADR 0014](adr/0014-mac-ready-windows-first.md)) |
 | Twi dialects | Asante, Akuapem and Fante | Normalizer variant tables for all three; test KASA-42 on Akuapem early, as its reported WER is higher there (41.6%) |
 | Companion app audience | Only this church | Single tenant: one Supabase project, no church accounts, no multi-tenant schema |
 | Cloud services | Allowed, offline preferred; pick whatever speeds up development and makes it reliable | Offline is the default path; cloud adapters are allowed as fallbacks and dev shortcuts (see [00-overview.md](00-overview.md) principle 2) |

@@ -8,11 +8,11 @@ Wording: **must** is required for the milestone; **should** is expected unless a
 
 | ID | Requirement | Stories | Verified by |
 | --- | --- | --- | --- |
-| ENV-01 | The app must run on Windows 10 (22H2) and Windows 11, x64, as an Electron app. macOS is out of scope until after Phase 3. | US-40 | Release checklist |
+| ENV-01 | The app must run on Windows 10 (22H2) and Windows 11, x64, as an Electron app. The code must stay portable to macOS (Apple Silicon): no Windows-only APIs outside adapters, and CI builds and tests on macOS. A Mac installer (signing, notarization) is out of scope until needed. | US-40 | Release checklist |
 | ENV-02 | The reference machine is an 8 GB RAM laptop with a 4-core CPU of 2018 or later and no discrete GPU. All performance targets apply to it. | US-40 | Hardware checklist |
 | ENV-03 | The app must install per user without admin rights, with auto-update that is paused during a service. The installer should be code-signed once a certificate is available; signing must not block M1. | US-40, US-47 | Manual install test |
 | ENV-04 | Models and Bible data must download on first run with progress and checksum checks, and be re-usable offline after that. | US-40, US-42 | Integration test |
-| ENV-05 | Audio capture must use WASAPI and accept any Windows input device, including USB mixer feeds. | US-41 | Manual test with a USB interface |
+| ENV-05 | Audio capture must go through a cross-platform library (miniaudio: WASAPI on Windows, Core Audio on macOS) and accept any input device, including USB mixer feeds. | US-41 | Manual test with a USB interface |
 
 ## Functional requirements
 

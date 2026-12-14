@@ -9,7 +9,7 @@ The design spec lives in [docs/](docs/README.md); the order of work is
 
 ## Getting started
 
-Needs Node 24 (see `.nvmrc`; 22.18 or later works) and pnpm (`corepack enable`).
+Works on Windows and macOS (Apple Silicon) for development; Windows is the only packaged target for now ([ADR 0014](docs/adr/0014-mac-ready-windows-first.md)). Needs Node 24 (see `.nvmrc`; 22.18 or later works) and pnpm (`corepack enable`).
 
 ```sh
 pnpm install

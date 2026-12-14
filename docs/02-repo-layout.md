@@ -37,7 +37,7 @@ sanctuary-cast/
     ui-kit/               shared console components
     test-fixtures/        recorded transcripts, audio manifests, golden files
   sidecars/
-    asr-server/           C++ process: AudioSource (WASAPI, VAD, level, record) + local engines
+    asr-server/           C++ process (CMake, Windows and macOS): AudioSource (miniaudio, VAD, level, record) + local engines
   tools/
     eval/                 accuracy harness (WER, precision/recall with intervals, latency, calibration); Python allowed here only
     bible-import/         USFM/OSIS/JSON to SQLite, with versification mapping

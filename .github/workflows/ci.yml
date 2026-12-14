@@ -15,8 +15,13 @@ permissions:
 
 jobs:
   check:
-    name: Lint, type-check, test
-    runs-on: windows-latest
+    name: Lint, type-check, test (${{ matrix.os }})
+    # Windows is the target; macOS keeps the code Mac-ready (docs/adr/0014).
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
