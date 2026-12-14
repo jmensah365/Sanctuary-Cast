@@ -1,0 +1,36 @@
+{
+  "name": "sanctuary-cast",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Church service presentation app: live sermon audio to verse cards on a projector, offline on one Windows laptop.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "lint": "pnpm run lint:eslint && pnpm run lint:boundaries",
+    "lint:eslint": "eslint .",
+    "lint:boundaries": "depcruise packages apps --config .dependency-cruiser.cjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test",
+    "assets": "node tools/fetch-assets/fetch-assets.ts",
+    "assets:verify": "node tools/fetch-assets/fetch-assets.ts --verify",
+    "spike:installer": "pnpm --filter @sanctuary-cast/installer-proof run dist"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.0.0",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

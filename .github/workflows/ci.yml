@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, type-check, test
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run format:check
+      - run: pnpm run lint
+      - run: pnpm run typecheck
+      - run: pnpm run test
+      - name: Verify downloaded-asset manifest
+        run: pnpm run assets:verify
+
+  installer-proof:
+    name: Installer proof (NSIS + better-sqlite3)
+    needs: check
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build installer
+        run: pnpm run spike:installer
+      - name: Install silently per-user and run the smoke check
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem spikes/installer-proof/release/*-setup.exe | Select-Object -First 1
+          Write-Host "Installer: $($setup.Name) ($([math]::Round($setup.Length / 1MB, 1)) MB)"
+          Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Sanctuary Cast Installer Proof.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'Installed app not found under %LOCALAPPDATA%\Programs (per-user install failed?)' }
+          Write-Host "Installed to: $($exe.FullName)"
+          $out = Join-Path $env:RUNNER_TEMP 'smoke.json'
+          $p = Start-Process -FilePath $exe.FullName -ArgumentList "--smoke-out=`"$out`"" -Wait -PassThru
+          Get-Content $out
+          if ($p.ExitCode -ne 0) { throw "Smoke check failed with exit code $($p.ExitCode)" }
+          $result = Get-Content $out | ConvertFrom-Json
+          if (-not $result.ok -or -not $result.packaged) { throw 'Smoke check did not pass' }
+          Copy-Item $out spikes/installer-proof/release/smoke.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-proof
+          path: |
+            spikes/installer-proof/release/*-setup.exe
+            spikes/installer-proof/release/smoke.json
+          retention-days: 14

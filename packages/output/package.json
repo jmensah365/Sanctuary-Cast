@@ -1,0 +1,18 @@
+{
+  "name": "@sanctuary-cast/output",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scene model (model), React renderers (render), pagination (layout), themes (themes).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./model": "./src/model/index.ts",
+    "./render": "./src/render/index.ts",
+    "./layout": "./src/layout/index.ts",
+    "./themes": "./src/themes/index.ts"
+  },
+  "dependencies": {
+    "@sanctuary-cast/contracts": "workspace:*",
+    "@sanctuary-cast/kernel": "workspace:*"
+  }
+}

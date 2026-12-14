@@ -1,0 +1,16 @@
+{
+  "name": "@sanctuary-cast/service",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Service plan and live state machine (service), detection queue and auto-send rules (queue).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./service": "./src/service/index.ts",
+    "./queue": "./src/queue/index.ts"
+  },
+  "dependencies": {
+    "@sanctuary-cast/contracts": "workspace:*",
+    "@sanctuary-cast/kernel": "workspace:*"
+  }
+}
