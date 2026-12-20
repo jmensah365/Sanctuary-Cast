@@ -170,7 +170,12 @@
           "fromSec": 6100,
           "toSec": 6310
         }
-      ]
+      ],
+      "referenceTranscript": {
+        "file": "service-2026-12-13-0957-1907.txt",
+        "fromSec": 3420,
+        "toSec": 4020
+      }
     }
   ]
 }

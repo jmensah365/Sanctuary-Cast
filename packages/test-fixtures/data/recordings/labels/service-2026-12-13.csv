@@ -13,8 +13,8 @@ end_time,spoken,ref,lang,kind,notes
 3742.8,isaiah nine verse six to seven,ISA 9:6-7,en,explicit,then reads it
 3789.5,luke two verse twelve,LUK 2:12,en,explicit,
 3794.6,luke two verse twelve,LUK 2:12,en,explicit,repeat
-3806.1,look to verse twelve,LUK 2:12,en,context,
-4080.9,look to verse fifteen,LUK 2:15,en,context,
+3806.1,luke two verse twelve,LUK 2:12,en,explicit,"ASR heard ""Look to verse 12"" (checked by Jeremiah)"
+4080.9,luke two verse fifteen,LUK 2:15,en,explicit,"ASR heard ""Look to verse 15"" (checked by Jeremiah)"
 4083.2,and read all the way to nineteen,LUK 2:15-19,en,context,range end given after the start
 4085.6,look to verse fifteen,LUK 2:15,en,context,repeat
 4138.5,sixteen,LUK 2:16,en,context,bare verse number while reading
