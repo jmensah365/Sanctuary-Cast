@@ -1,0 +1,4 @@
+{
+  "$comment": "Sermon, worship and announcement recordings. Audio is 16 kHz mono WAV, listed in tools/fetch-assets/assets.manifest.json by assetId (never in Git). labels: CSV of spoken citations (recordings/labels). referenceTranscript: hand-checked text for WER (recordings/transcripts). kind 'worship' and 'announcement' are the negative set. Permission from the church is required before a recording is added.",
+  "recordings": []
+}

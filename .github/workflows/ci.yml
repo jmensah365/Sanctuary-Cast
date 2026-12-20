@@ -37,6 +37,8 @@ jobs:
       - run: pnpm run test
       - name: Verify downloaded-asset manifest
         run: pnpm run assets:verify
+      - name: Load every fixture
+        run: pnpm run eval:fixtures
 
   installer-proof:
     name: Installer proof (NSIS + better-sqlite3)

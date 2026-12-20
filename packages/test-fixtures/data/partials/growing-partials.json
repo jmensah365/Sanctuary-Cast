@@ -1,0 +1,219 @@
+{
+  "$comment": "Growing partial sequences for the golden tests (FR-27, NFR-16). Each revision is the full text of the segment so far, as the ASR engine would send it. 'final' lists the references the final revision must produce. 'mustNotShow' lists provisional references that would be wrong to show at any revision (the trailing-edge hold must keep them back).",
+  "sequences": [
+    {
+      "id": "G01",
+      "revisions": [
+        "romans eight",
+        "romans eight twenty",
+        "romans eight twenty eight",
+        "romans eight twenty eight and we know"
+      ],
+      "final": ["ROM 8:28"],
+      "mustNotShow": ["ROM 8:20"],
+      "notes": "the spec's canonical example"
+    },
+    {
+      "id": "G02",
+      "revisions": [
+        "john",
+        "john three",
+        "john three sixteen",
+        "john three sixteen for god so loved"
+      ],
+      "final": ["JHN 3:16"],
+      "mustNotShow": []
+    },
+    {
+      "id": "G03",
+      "revisions": [
+        "psalm one",
+        "psalm one hundred",
+        "psalm one hundred and nineteen",
+        "psalm one hundred and nineteen verse one hundred",
+        "psalm one hundred and nineteen verse one hundred and five",
+        "psalm one hundred and nineteen verse one hundred and five your word"
+      ],
+      "final": ["PSA 119:105"],
+      "mustNotShow": ["PSA 1", "PSA 100", "PSA 119:100"]
+    },
+    {
+      "id": "G04",
+      "revisions": [
+        "first",
+        "first john",
+        "first john one",
+        "first john one nine",
+        "first john one nine if we confess"
+      ],
+      "final": ["1JN 1:9"],
+      "mustNotShow": ["JHN 1:9"]
+    },
+    {
+      "id": "G05",
+      "revisions": [
+        "jon three",
+        "john three sixteen",
+        "john three sixteen to eighteen",
+        "john three sixteen to eighteen says"
+      ],
+      "final": ["JHN 3:16-18"],
+      "mustNotShow": ["JON 3"],
+      "notes": "ASR corrects the book between revisions; the earlier card must be superseded"
+    },
+    {
+      "id": "G06",
+      "revisions": [
+        "turn to ephesians",
+        "turn to ephesians chapter two",
+        "turn to ephesians chapter two verse eight",
+        "turn to ephesians chapter two verse eight for by grace"
+      ],
+      "final": ["EPH 2:8"],
+      "mustNotShow": []
+    },
+    {
+      "id": "G07",
+      "revisions": [
+        "isaiah forty",
+        "isaiah forty verse thirty",
+        "isaiah forty verse thirty one",
+        "isaiah forty verse thirty one they that wait"
+      ],
+      "final": ["ISA 40:31"],
+      "mustNotShow": ["ISA 40:30"]
+    },
+    {
+      "id": "G08",
+      "revisions": [
+        "matthew five",
+        "matthew five one",
+        "matthew five one to seven",
+        "matthew five one to seven twenty nine",
+        "matthew five one to seven twenty nine the sermon on the mount"
+      ],
+      "final": ["MAT 5:1-7:29"],
+      "mustNotShow": ["MAT 5:1-7"],
+      "notes": "range grows into a cross-chapter range"
+    },
+    {
+      "id": "G09",
+      "revisions": [
+        "proverbs three",
+        "proverbs three five",
+        "proverbs three five and six",
+        "proverbs three five and six trust in the lord"
+      ],
+      "final": ["PRO 3:5-6"],
+      "mustNotShow": []
+    },
+    {
+      "id": "G10",
+      "revisions": [
+        "second",
+        "second corinthians",
+        "second corinthians five",
+        "second corinthians five seventeen",
+        "second corinthians five seventeen if anyone"
+      ],
+      "final": ["2CO 5:17"],
+      "mustNotShow": []
+    },
+    {
+      "id": "G11",
+      "revisions": ["hebrews eleven", "hebrews eleven one", "hebrews eleven one now faith"],
+      "final": ["HEB 11:1"],
+      "mustNotShow": []
+    },
+    {
+      "id": "G12",
+      "revisions": [
+        "psalm twenty",
+        "psalm twenty three",
+        "psalm twenty three the lord is my shepherd"
+      ],
+      "final": ["PSA 23"],
+      "mustNotShow": ["PSA 20"]
+    },
+    {
+      "id": "G13",
+      "revisions": [
+        "jeremiah twenty",
+        "jeremiah twenty nine",
+        "jeremiah twenty nine eleven",
+        "jeremiah twenty nine eleven for i know"
+      ],
+      "final": ["JER 29:11"],
+      "mustNotShow": ["JER 20", "JER 29"]
+    },
+    {
+      "id": "G14",
+      "revisions": [
+        "acts two",
+        "acts two thirty",
+        "acts two thirty eight",
+        "acts two thirty eight repent"
+      ],
+      "final": ["ACT 2:38"],
+      "mustNotShow": ["ACT 2:30"]
+    },
+    {
+      "id": "G15",
+      "revisions": [
+        "romans twelve one",
+        "romans twelve one and two",
+        "romans twelve one and two i beseech you"
+      ],
+      "final": ["ROM 12:1-2"],
+      "mustNotShow": []
+    },
+    {
+      "id": "G16",
+      "revisions": ["genesis fifty", "genesis fifty twenty", "genesis fifty twenty you meant evil"],
+      "final": ["GEN 50:20"],
+      "mustNotShow": ["GEN 50"]
+    },
+    {
+      "id": "G17",
+      "revisions": [
+        "we have eight",
+        "we have eight new members",
+        "we have eight new members this week"
+      ],
+      "final": [],
+      "mustNotShow": [],
+      "notes": "numbers with no book: nothing at any revision"
+    },
+    {
+      "id": "G18",
+      "revisions": [
+        "mark",
+        "mark your calendars",
+        "mark your calendars for the twenty",
+        "mark your calendars for the twenty first"
+      ],
+      "final": [],
+      "mustNotShow": [],
+      "notes": "book name used as a verb; no Mark card at any revision"
+    },
+    {
+      "id": "G19",
+      "revisions": ["john three", "john three is here", "john three is here to lead worship"],
+      "final": [],
+      "mustNotShow": [],
+      "notes": "a person named John; any card here is a false citation (low confidence at most)"
+    },
+    {
+      "id": "G20",
+      "revisions": [
+        "luke fifteen",
+        "luke fifteen eleven",
+        "luke fifteen eleven to thirty",
+        "luke fifteen eleven to thirty two",
+        "luke fifteen eleven to thirty two the prodigal son"
+      ],
+      "final": ["LUK 15:11-32"],
+      "mustNotShow": ["LUK 15:11-30"]
+    }
+  ]
+}

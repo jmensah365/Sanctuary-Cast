@@ -1,2 +1,2 @@
-// Public entry point of @sanctuary-cast/contracts. Empty until its build-plan step.
-export {};
+// Public entry point of @sanctuary-cast/contracts.
+export * from './ids.ts';

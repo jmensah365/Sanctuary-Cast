@@ -1,0 +1,157 @@
+{
+  "$comment": "Verses numbered differently across schemes or translations (FR-22). 'mapping' cases give a verse in a non-canonical scheme and its canonical (KJV) ref. 'presence' cases list verses some translations leave out, so getVerses must answer not_in_translation. verified=false means the expectation comes from general knowledge and must be checked against the real source files when they are imported (step 6); fix the fixture, not the code, if they disagree.",
+  "mapping": [
+    {
+      "id": "V01",
+      "scheme": "original",
+      "ref": "MAL 3:19",
+      "canonical": "MAL 4:1",
+      "verified": false,
+      "notes": "Hebrew Malachi has 3 chapters; KJV 4:1-6 = Hebrew 3:19-24"
+    },
+    {
+      "id": "V02",
+      "scheme": "original",
+      "ref": "MAL 3:24",
+      "canonical": "MAL 4:6",
+      "verified": false
+    },
+    {
+      "id": "V03",
+      "scheme": "original",
+      "ref": "MAL 3:18",
+      "canonical": "MAL 3:18",
+      "verified": false,
+      "notes": "last verse that does not move"
+    },
+    {
+      "id": "V04",
+      "scheme": "original",
+      "ref": "PSA 51:3",
+      "canonical": "PSA 51:1",
+      "verified": false,
+      "notes": "Hebrew counts the two-verse title, so the whole psalm shifts by 2"
+    },
+    {
+      "id": "V05",
+      "scheme": "original",
+      "ref": "PSA 51:21",
+      "canonical": "PSA 51:19",
+      "verified": false
+    },
+    {
+      "id": "V06",
+      "scheme": "original",
+      "ref": "PSA 51:1",
+      "canonical": null,
+      "verified": false,
+      "notes": "title verse: no canonical verse (part of the KJV heading)"
+    },
+    {
+      "id": "V07",
+      "scheme": "original",
+      "ref": "PSA 3:2",
+      "canonical": "PSA 3:1",
+      "verified": false,
+      "notes": "one-verse title shifts the psalm by 1"
+    },
+    {
+      "id": "V08",
+      "scheme": "original",
+      "ref": "PSA 3:9",
+      "canonical": "PSA 3:8",
+      "verified": false
+    },
+    {
+      "id": "V09",
+      "scheme": "original",
+      "ref": "PSA 23:1",
+      "canonical": "PSA 23:1",
+      "verified": false,
+      "notes": "title shares verse 1: no shift"
+    },
+    {
+      "id": "V10",
+      "scheme": "original",
+      "ref": "JOL 3:1",
+      "canonical": "JOL 2:28",
+      "verified": false,
+      "notes": "Hebrew Joel has 4 chapters"
+    },
+    {
+      "id": "V11",
+      "scheme": "original",
+      "ref": "JOL 4:1",
+      "canonical": "JOL 3:1",
+      "verified": false
+    },
+    {
+      "id": "V12",
+      "scheme": "original",
+      "ref": "JOL 4:21",
+      "canonical": "JOL 3:21",
+      "verified": false
+    },
+    {
+      "id": "V13",
+      "scheme": "critical",
+      "ref": "3JN 1:15",
+      "canonical": "3JN 1:14",
+      "verified": false,
+      "notes": "some modern editions split KJV 3 John 14 into 14 and 15; check WEB and BSB at import"
+    }
+  ],
+  "presence": [
+    {
+      "id": "V20",
+      "ref": "MAT 17:21",
+      "present": { "KJV": true, "NKJV": true },
+      "unknown": ["ASV", "WEB", "BSB"],
+      "verified": false,
+      "notes": "absent or bracketed in critical-text translations"
+    },
+    {
+      "id": "V21",
+      "ref": "MAT 18:11",
+      "present": { "KJV": true, "NKJV": true },
+      "unknown": ["ASV", "WEB", "BSB"],
+      "verified": false
+    },
+    {
+      "id": "V22",
+      "ref": "MRK 9:44",
+      "present": { "KJV": true, "NKJV": true },
+      "unknown": ["ASV", "WEB", "BSB"],
+      "verified": false
+    },
+    {
+      "id": "V23",
+      "ref": "JHN 5:4",
+      "present": { "KJV": true, "NKJV": true },
+      "unknown": ["ASV", "WEB", "BSB"],
+      "verified": false
+    },
+    {
+      "id": "V24",
+      "ref": "ACT 8:37",
+      "present": { "KJV": true, "NKJV": true },
+      "unknown": ["ASV", "WEB", "BSB"],
+      "verified": false
+    },
+    {
+      "id": "V25",
+      "ref": "ROM 16:24",
+      "present": { "KJV": true, "NKJV": true },
+      "unknown": ["ASV", "WEB", "BSB"],
+      "verified": false
+    },
+    {
+      "id": "V26",
+      "ref": "JHN 3:16",
+      "present": { "KJV": true, "NKJV": true, "ASV": true, "WEB": true, "BSB": true },
+      "unknown": [],
+      "verified": false,
+      "notes": "control: present everywhere"
+    }
+  ]
+}
