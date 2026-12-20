@@ -109,6 +109,13 @@ export interface Recording {
   segments: Segment[];
   labels: CitationLabel[];
   referenceTranscript?: { text: string; fromSec: number; toSec: number };
+  /** Machine transcripts of the whole recording (not hand-checked), for tests on real ASR text. */
+  asrTranscripts: AsrTranscript[];
+}
+
+export interface AsrTranscript {
+  engine: string;
+  cues: { fromSec: number; toSec: number; text: string }[];
 }
 
 export interface Fixtures {
@@ -468,6 +475,38 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
           referenceTranscript = { text, fromSec: rt['fromSec'], toSec: rt['toSec'] };
       }
     }
+    const asrTranscripts: AsrTranscript[] = [];
+    const rawAsr = r['asrTranscripts'] ?? [];
+    if (!Array.isArray(rawAsr)) err(mFile, id, '"asrTranscripts" must be an array');
+    for (const a of Array.isArray(rawAsr) ? (rawAsr as unknown[]) : []) {
+      if (!isObj(a) || typeof a['file'] !== 'string') {
+        err(mFile, id, 'each asrTranscripts entry needs a file');
+        continue;
+      }
+      const aFile = `recordings/asr/${a['file']}`;
+      const json = readJson(aFile);
+      if (json === undefined) continue;
+      const rawCues = isObj(json) ? json['cues'] : undefined;
+      const engine = isObj(json) && typeof json['engine'] === 'string' ? json['engine'] : '';
+      if (!Array.isArray(rawCues) || !engine) {
+        err(aFile, '-', 'expected an object with "engine" and a "cues" array');
+        continue;
+      }
+      const cues: AsrTranscript['cues'] = [];
+      let last = 0;
+      for (const [i, c] of (rawCues as unknown[]).entries()) {
+        const [fromSec, toSec, text] = Array.isArray(c) ? (c as unknown[]) : [];
+        if (typeof fromSec !== 'number' || typeof toSec !== 'number' || typeof text !== 'string') {
+          err(aFile, `cue ${i + 1}`, 'expected [fromSec, toSec, text]');
+        } else if (toSec < fromSec || fromSec < last - 0.01 || toSec > durationSec + 1) {
+          err(aFile, `cue ${i + 1}`, 'cues must be in order and within the recording');
+        } else {
+          cues.push({ fromSec, toSec, text });
+          last = fromSec;
+        }
+      }
+      asrTranscripts.push({ engine, cues });
+    }
     recordings.push({
       id,
       kind: kind as RecordingKind,
@@ -480,6 +519,7 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
       segments,
       labels,
       ...(referenceTranscript ? { referenceTranscript } : {}),
+      asrTranscripts,
     });
   }
 
