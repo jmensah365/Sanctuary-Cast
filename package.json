@@ -21,6 +21,7 @@
     "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test",
     "assets": "node tools/fetch-assets/fetch-assets.ts",
     "assets:verify": "node tools/fetch-assets/fetch-assets.ts --verify",
+    "assets:check": "node tools/fetch-assets/fetch-assets.ts --check",
     "spike:installer": "pnpm --filter @sanctuary-cast/installer-proof run dist",
     "eval:fixtures": "node tools/eval/load-fixtures.ts"
   },

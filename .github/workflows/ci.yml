@@ -35,8 +35,8 @@ jobs:
       - run: pnpm run lint
       - run: pnpm run typecheck
       - run: pnpm run test
-      - name: Verify downloaded-asset manifest
-        run: pnpm run assets:verify
+      - name: Check the downloaded-asset manifest
+        run: pnpm run assets:check
       - name: Load every fixture
         run: pnpm run eval:fixtures
 
