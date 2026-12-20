@@ -10,7 +10,43 @@
       "durationSec": 5095.0,
       "assetId": "service-2026-11-22-wav",
       "source": "https://youtube.com/live/kdxzNvOtTgQ",
-      "segments": []
+      "segments": [
+        {
+          "kind": "worship",
+          "fromSec": 0,
+          "toSec": 861
+        },
+        {
+          "kind": "other",
+          "fromSec": 861,
+          "toSec": 1250
+        },
+        {
+          "kind": "sermon",
+          "fromSec": 1250,
+          "toSec": 4489
+        },
+        {
+          "kind": "other",
+          "fromSec": 4489,
+          "toSec": 4590
+        },
+        {
+          "kind": "worship",
+          "fromSec": 4590,
+          "toSec": 4672
+        },
+        {
+          "kind": "announcement",
+          "fromSec": 4672,
+          "toSec": 4712
+        },
+        {
+          "kind": "other",
+          "fromSec": 4712,
+          "toSec": 5095
+        }
+      ]
     },
     {
       "id": "service-2026-11-29",
@@ -21,7 +57,63 @@
       "durationSec": 6800.1,
       "assetId": "service-2026-11-29-wav",
       "source": "https://youtube.com/live/ktSP37LrVoQ",
-      "segments": []
+      "segments": [
+        {
+          "kind": "other",
+          "fromSec": 0,
+          "toSec": 363
+        },
+        {
+          "kind": "worship",
+          "fromSec": 363,
+          "toSec": 2006
+        },
+        {
+          "kind": "announcement",
+          "fromSec": 2006,
+          "toSec": 2210
+        },
+        {
+          "kind": "worship",
+          "fromSec": 2210,
+          "toSec": 2697
+        },
+        {
+          "kind": "other",
+          "fromSec": 2697,
+          "toSec": 2963
+        },
+        {
+          "kind": "announcement",
+          "fromSec": 2963,
+          "toSec": 3170
+        },
+        {
+          "kind": "sermon",
+          "fromSec": 3170,
+          "toSec": 5938
+        },
+        {
+          "kind": "other",
+          "fromSec": 5938,
+          "toSec": 6470
+        },
+        {
+          "kind": "worship",
+          "fromSec": 6470,
+          "toSec": 6580
+        },
+        {
+          "kind": "announcement",
+          "fromSec": 6580,
+          "toSec": 6626
+        },
+        {
+          "kind": "other",
+          "fromSec": 6626,
+          "toSec": 6800
+        }
+      ]
     },
     {
       "id": "service-2026-12-13",
@@ -32,7 +124,53 @@
       "durationSec": 6310.1,
       "assetId": "service-2026-12-13-wav",
       "source": "https://youtube.com/live/fKRjkQtzOEY",
-      "segments": []
+      "segments": [
+        {
+          "kind": "worship",
+          "fromSec": 0,
+          "toSec": 1485
+        },
+        {
+          "kind": "announcement",
+          "fromSec": 1485,
+          "toSec": 1868
+        },
+        {
+          "kind": "worship",
+          "fromSec": 1868,
+          "toSec": 2167
+        },
+        {
+          "kind": "other",
+          "fromSec": 2167,
+          "toSec": 2356
+        },
+        {
+          "kind": "announcement",
+          "fromSec": 2356,
+          "toSec": 2398
+        },
+        {
+          "kind": "sermon",
+          "fromSec": 2398,
+          "toSec": 5940
+        },
+        {
+          "kind": "other",
+          "fromSec": 5940,
+          "toSec": 6027
+        },
+        {
+          "kind": "worship",
+          "fromSec": 6027,
+          "toSec": 6100
+        },
+        {
+          "kind": "other",
+          "fromSec": 6100,
+          "toSec": 6310
+        }
+      ]
     }
   ]
 }
