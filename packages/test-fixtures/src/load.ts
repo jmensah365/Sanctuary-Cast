@@ -135,7 +135,10 @@ export interface LoadOptions {
   assetIds?: ReadonlySet<string>;
 }
 
-const readJson = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'));
+type Obj = Record<string, unknown>;
+const isObj = (x: unknown): x is Obj => typeof x === 'object' && x !== null && !Array.isArray(x);
+const isStrings = (x: unknown): x is string[] =>
+  Array.isArray(x) && x.every((v) => typeof v === 'string');
 
 export function loadFixtures(opts: LoadOptions = {}): LoadResult {
   const dir = opts.dataDir ?? DEFAULT_DATA_DIR;
@@ -143,11 +146,54 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
   const err = (file: string, id: string, msg: string): void => {
     errors.push(`${file}: ${id}: ${msg}`);
   };
+  // A missing or unreadable file is an error, never an exception.
+  const readText = (file: string): string | null => {
+    try {
+      return readFileSync(path.join(dir, file), 'utf8');
+    } catch (e) {
+      err(file, '-', `cannot read: ${(e as NodeJS.ErrnoException).code ?? String(e)}`);
+      return null;
+    }
+  };
+  const readJson = (file: string): unknown => {
+    const text = readText(file);
+    if (text === null) return undefined;
+    try {
+      return JSON.parse(text) as unknown;
+    } catch (e) {
+      err(file, '-', `invalid JSON: ${(e as Error).message}`);
+      return undefined;
+    }
+  };
+  const readCsv = (file: string): Record<string, string>[] => {
+    const text = readText(file);
+    return text === null ? [] : parseCsv(text);
+  };
+  // The objects in a top-level array field; anything else is reported and skipped.
+  const objects = (file: string, json: unknown, field: string): Obj[] => {
+    if (json === undefined) return [];
+    const list = isObj(json) ? json[field] : undefined;
+    if (!Array.isArray(list)) {
+      err(file, '-', `expected an object with a "${field}" array`);
+      return [];
+    }
+    return list.filter((x, i): x is Obj => {
+      if (!isObj(x)) err(file, `${field}[${i}]`, 'expected an object');
+      return isObj(x);
+    });
+  };
 
   // Versification first: its chapter counts validate everything else.
   const vFile = 'versification/kjv-chapters.json';
-  const chapterCounts = (readJson(path.join(dir, vFile)) as { chapters: Record<string, number> })
-    .chapters;
+  const vJson = readJson(vFile);
+  const rawCounts = isObj(vJson) ? vJson['chapters'] : undefined;
+  const chapterCounts: Record<string, number> = {};
+  if (isObj(rawCounts)) {
+    for (const [book, n] of Object.entries(rawCounts)) {
+      if (Number.isInteger(n) && (n as number) > 0) chapterCounts[book] = n as number;
+      else err(vFile, book, 'chapter count must be a positive whole number');
+    }
+  } else if (vJson !== undefined) err(vFile, '-', 'expected an object with a "chapters" map');
   const total = Object.values(chapterCounts).reduce((a, b) => a + b, 0);
   if (Object.keys(chapterCounts).length !== 66 || total !== 1189) {
     err(
@@ -186,7 +232,7 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
 
   // Phrase list.
   const pFile = 'phrases/citation-phrases.csv';
-  const phraseRows = parseCsv(readFileSync(path.join(dir, pFile), 'utf8'));
+  const phraseRows = readCsv(pFile);
   uniqueIds(
     pFile,
     phraseRows.map((r) => r['id'] ?? ''),
@@ -220,8 +266,7 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
 
   // Growing partials.
   const gFile = 'partials/growing-partials.json';
-  const rawSeq = (readJson(path.join(dir, gFile)) as { sequences: Record<string, unknown>[] })
-    .sequences;
+  const rawSeq = objects(gFile, readJson(gFile), 'sequences');
   uniqueIds(
     gFile,
     rawSeq.map((s) => String(s['id'] ?? '')),
@@ -229,13 +274,17 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
   const partials: PartialSequence[] = [];
   for (const s of rawSeq) {
     const id = String(s['id']);
-    const revisions = s['revisions'] as string[];
-    if (!Array.isArray(revisions) || revisions.length < 2) {
-      err(gFile, id, 'needs at least two revisions');
+    const { revisions, final: rawFinal, mustNotShow: rawMust } = s;
+    if (!isStrings(revisions) || revisions.length < 2) {
+      err(gFile, id, 'needs at least two revisions (strings)');
       continue;
     }
-    const final = (s['final'] as string[]).map((x) => ref(gFile, id, x));
-    const mustNotShow = (s['mustNotShow'] as string[]).map((x) => ref(gFile, id, x));
+    if (!isStrings(rawFinal) || !isStrings(rawMust)) {
+      err(gFile, id, '"final" and "mustNotShow" must be arrays of references');
+      continue;
+    }
+    const final = rawFinal.map((x) => ref(gFile, id, x));
+    const mustNotShow = rawMust.map((x) => ref(gFile, id, x));
     if ([...final, ...mustNotShow].includes(null)) continue;
     partials.push({
       id,
@@ -248,7 +297,7 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
 
   // Text negatives.
   const nFile = 'negatives/text-negatives.csv';
-  const negRows = parseCsv(readFileSync(path.join(dir, nFile), 'utf8'));
+  const negRows = readCsv(nFile);
   uniqueIds(
     nFile,
     negRows.map((r) => r['id'] ?? ''),
@@ -267,9 +316,10 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
 
   // Versification cases. Non-canonical schemes have other chapter counts (Hebrew Joel has 4).
   const cFile = 'versification/cases.json';
-  const cases = readJson(path.join(dir, cFile)) as {
-    mapping: Record<string, unknown>[];
-    presence: Record<string, unknown>[];
+  const cJson = readJson(cFile);
+  const cases = {
+    mapping: objects(cFile, cJson, 'mapping'),
+    presence: objects(cFile, cJson, 'presence'),
   };
   uniqueIds(
     cFile,
@@ -295,12 +345,16 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
   for (const c of cases.presence) {
     const id = String(c['id']);
     const r = ref(cFile, id, String(c['ref']));
-    if (r) {
+    const { present, unknown } = c;
+    const presentOk = isObj(present) && Object.values(present).every((v) => typeof v === 'boolean');
+    if (!presentOk) err(cFile, id, '"present" must map translations to true or false');
+    if (!isStrings(unknown)) err(cFile, id, '"unknown" must be an array of translation ids');
+    if (r && presentOk && isStrings(unknown)) {
       presence.push({
         id,
         ref: r,
-        present: c['present'] as Record<string, boolean>,
-        unknown: c['unknown'] as string[],
+        present: present as Record<string, boolean>,
+        unknown,
         verified: c['verified'] === true,
         ...(typeof c['notes'] === 'string' ? { notes: c['notes'] } : {}),
       });
@@ -309,8 +363,7 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
 
   // Recordings and their labels.
   const mFile = 'recordings/manifest.json';
-  const rawRec = (readJson(path.join(dir, mFile)) as { recordings: Record<string, unknown>[] })
-    .recordings;
+  const rawRec = objects(mFile, readJson(mFile), 'recordings');
   uniqueIds(
     mFile,
     rawRec.map((r) => String(r['id'] ?? '')),
@@ -339,18 +392,24 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
     const hasLabels = existsSync(path.join(dir, labelFile));
     const segments: Segment[] = [];
     let lastEnd = 0;
-    for (const [i, seg] of ((r['segments'] as Partial<Segment>[] | undefined) ?? []).entries()) {
+    const rawSegs = r['segments'] ?? [];
+    if (!Array.isArray(rawSegs)) err(mFile, id, '"segments" must be an array');
+    for (const [i, seg] of (Array.isArray(rawSegs) ? (rawSegs as unknown[]) : []).entries()) {
       const where = `segment ${i + 1}`;
+      if (!isObj(seg)) {
+        err(mFile, id, `${where}: expected an object`);
+        continue;
+      }
       const { kind: sk, fromSec, toSec } = seg;
-      if (!sk || !(SEGMENT_KINDS as readonly string[]).includes(sk))
-        err(mFile, id, `${where}: unknown kind "${sk}"`);
+      if (typeof sk !== 'string' || !(SEGMENT_KINDS as readonly string[]).includes(sk))
+        err(mFile, id, `${where}: unknown kind "${String(sk)}"`);
       else if (typeof fromSec !== 'number' || typeof toSec !== 'number' || !(toSec > fromSec))
         err(mFile, id, `${where}: toSec must be after fromSec`);
       else if (fromSec < lastEnd)
         err(mFile, id, `${where}: segments must be in order and not overlap`);
       else if (toSec > durationSec) err(mFile, id, `${where}: ends past the end of the recording`);
       else {
-        segments.push({ kind: sk, fromSec, toSec });
+        segments.push({ kind: sk as Segment['kind'], fromSec, toSec });
         lastEnd = toSec;
       }
     }
@@ -360,7 +419,7 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
       err(mFile, id, 'negative recordings (worship, announcement) must not have citation labels');
     } else if (hasLabels) {
       let last = -1;
-      for (const [i, l] of parseCsv(readFileSync(path.join(dir, labelFile), 'utf8')).entries()) {
+      for (const [i, l] of readCsv(labelFile).entries()) {
         const row = `row ${i + 2}`;
         const endTime = parseTime(l['end_time'] ?? '');
         const lref = ref(labelFile, row, l['ref'] ?? '');
@@ -390,19 +449,24 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
       err(mFile, id, `sermon has no labels file ${labelFile}`);
     }
     let referenceTranscript: Recording['referenceTranscript'];
-    const rt = r['referenceTranscript'] as
-      { file: string; fromSec: number; toSec: number } | undefined;
-    if (rt) {
-      const tFile = path.join(dir, 'recordings/transcripts', rt.file);
-      if (!existsSync(tFile)) err(mFile, id, `reference transcript ${rt.file} not found`);
-      else if (!(rt.toSec > rt.fromSec))
+    const rt = r['referenceTranscript'];
+    if (rt !== undefined) {
+      if (
+        !isObj(rt) ||
+        typeof rt['file'] !== 'string' ||
+        typeof rt['fromSec'] !== 'number' ||
+        typeof rt['toSec'] !== 'number'
+      ) {
+        err(mFile, id, 'referenceTranscript needs file, fromSec and toSec');
+      } else if (!(rt['toSec'] > rt['fromSec'])) {
         err(mFile, id, 'reference transcript toSec must be after fromSec');
-      else
-        referenceTranscript = {
-          text: readFileSync(tFile, 'utf8'),
-          fromSec: rt.fromSec,
-          toSec: rt.toSec,
-        };
+      } else if (rt['toSec'] > durationSec) {
+        err(mFile, id, 'reference transcript ends past the end of the recording');
+      } else {
+        const text = readText(`recordings/transcripts/${rt['file']}`);
+        if (text !== null)
+          referenceTranscript = { text, fromSec: rt['fromSec'], toSec: rt['toSec'] };
+      }
     }
     recordings.push({
       id,
@@ -431,8 +495,14 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
   };
 }
 
-/** Accepts seconds ("754.2"), "m:ss(.s)" or "h:mm:ss(.s)". */
+/** Accepts seconds ("754.2"), "m:ss(.s)" or "h:mm:ss(.s)"; minutes and seconds after a colon are 0-59. */
 export function parseTime(s: string): number | null {
-  if (!/^\d+(:\d{1,2}){0,2}(\.\d+)?$/.test(s)) return null;
-  return s.split(':').reduce((acc, part) => acc * 60 + Number(part), 0);
+  if (!/^\d+(:\d{2}){0,2}(\.\d+)?$/.test(s)) return null;
+  const [first = '', ...rest] = s.split(':');
+  let total = Number(first);
+  for (const part of rest) {
+    if (!(Number(part) < 60)) return null;
+    total = total * 60 + Number(part);
+  }
+  return total;
 }

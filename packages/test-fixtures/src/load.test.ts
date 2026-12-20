@@ -1,4 +1,4 @@
-import { cpSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -110,11 +110,85 @@ describe('validation', () => {
   });
 });
 
+describe('malformed fixtures', () => {
+  function errorsWith(edit: (dir: string) => void): string[] {
+    const dir = mkdtempSync(path.join(tmpdir(), 'fixtures-'));
+    cpSync(DEFAULT_DATA_DIR, dir, { recursive: true });
+    edit(dir);
+    return loadFixtures({ dataDir: dir }).errors;
+  }
+
+  it('reports missing files instead of throwing', () => {
+    const errors = errorsWith((dir) => {
+      rmSync(path.join(dir, 'versification/kjv-chapters.json'));
+      rmSync(path.join(dir, 'phrases/citation-phrases.csv'));
+    });
+    expect(errors).toContain('versification/kjv-chapters.json: -: cannot read: ENOENT');
+    expect(errors).toContain('phrases/citation-phrases.csv: -: cannot read: ENOENT');
+  });
+
+  it('reports invalid JSON instead of throwing', () => {
+    const errors = errorsWith((dir) =>
+      writeFileSync(path.join(dir, 'recordings/manifest.json'), '{"recordings": ['),
+    );
+    expect(errors.some((e) => e.startsWith('recordings/manifest.json: -: invalid JSON'))).toBe(
+      true,
+    );
+  });
+
+  it('reports wrong shapes instead of throwing', () => {
+    const errors = errorsWith((dir) => {
+      writeFileSync(
+        path.join(dir, 'partials/growing-partials.json'),
+        JSON.stringify({
+          sequences: [
+            { id: 'G1', revisions: ['a', 'b'], final: 'ROM 8:28', mustNotShow: [] },
+            { id: 'G2', revisions: ['a', 2] },
+            'junk',
+          ],
+        }),
+      );
+      writeFileSync(path.join(dir, 'versification/cases.json'), JSON.stringify({ mapping: 3 }));
+      writeFileSync(
+        path.join(dir, 'recordings/manifest.json'),
+        JSON.stringify({
+          recordings: [
+            null,
+            {
+              id: 'R1',
+              kind: 'service',
+              lang: 'en',
+              durationSec: 60,
+              assetId: 'x',
+              segments: [null, { kind: 'sermon', fromSec: 0, toSec: 10 }],
+              referenceTranscript: { file: 7 },
+            },
+          ],
+        }),
+      );
+    });
+    expect(errors).toEqual(
+      expect.arrayContaining([
+        'partials/growing-partials.json: G1: "final" and "mustNotShow" must be arrays of references',
+        'partials/growing-partials.json: G2: needs at least two revisions (strings)',
+        'partials/growing-partials.json: sequences[2]: expected an object',
+        'versification/cases.json: -: expected an object with a "mapping" array',
+        'versification/cases.json: -: expected an object with a "presence" array',
+        'recordings/manifest.json: recordings[0]: expected an object',
+        'recordings/manifest.json: R1: segment 1: expected an object',
+        'recordings/manifest.json: R1: referenceTranscript needs file, fromSec and toSec',
+      ]),
+    );
+  });
+});
+
 describe('parseTime', () => {
   it.each([
     ['754.2', 754.2],
     ['12:34', 754],
     ['1:02:03.5', 3723.5],
   ])('%s is %d s', (s, n) => expect(parseTime(s)).toBeCloseTo(n));
-  it('rejects junk', () => expect(parseTime('12m')).toBeNull());
+  it.each(['12m', '12:99', '1:60:60', '1:5', '12:60.5', ''])('rejects "%s"', (s) =>
+    expect(parseTime(s)).toBeNull(),
+  );
 });
