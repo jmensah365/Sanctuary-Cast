@@ -6,3 +6,4 @@ coverage
 .assets
 pnpm-lock.yaml
 docs
+fixtures-audio

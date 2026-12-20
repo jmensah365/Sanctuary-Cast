@@ -33,9 +33,13 @@ cases were added; edit it by hand from now on.
 ## Adding a recording
 
 1. Get permission from the church for the recording.
-2. Convert to 16 kHz mono WAV: `ffmpeg -i input.mp3 -ac 1 -ar 16000 sermon-2026-12-13.wav`.
-3. Upload it to the repo's `fixtures-audio` GitHub release, and add an entry (id, URL, SHA-256,
-   dest) to `tools/fetch-assets/assets.manifest.json`. `pnpm assets` downloads and checks it.
-4. Add the recording to `data/recordings/manifest.json` with its `assetId`, `kind`, `lang` and
-   `durationSec`, and for sermons a labels CSV in `data/recordings/labels/<id>.csv`.
-5. Run `pnpm eval:fixtures`.
+2. Convert to 16 kHz mono WAV: `ffmpeg -i input.m4a -ac 1 -ar 16000 -c:a pcm_s16le service-2026-12-13.wav`.
+3. Put it in `fixtures-audio/` at the repo root. It is stored with Git LFS (`git lfs install` once),
+   and `.lfsconfig` keeps clones from downloading it.
+4. Add an entry to `tools/fetch-assets/assets.manifest.json`: its LFS media URL
+   (`https://media.githubusercontent.com/media/jmensah365/Sanctuary-Cast/main/fixtures-audio/<file>`),
+   SHA-256 and dest. `pnpm assets` downloads and checks it into `.assets/`.
+5. Add the recording to `data/recordings/manifest.json`. A whole service is `kind: "service"`, with
+   `segments` marking the sermon, worship and announcement parts; citation labels go in
+   `data/recordings/labels/<id>.csv`.
+6. Run `pnpm eval:fixtures`.

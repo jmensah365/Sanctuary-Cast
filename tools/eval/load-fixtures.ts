@@ -18,10 +18,15 @@ export function summarize(f: Fixtures): string[] {
       .sort((a, b) => b[1] - a[1])
       .map(([k, n]) => `${k} ${n}`)
       .join(', ') || 'none';
-  const sermons = f.recordings.filter((r) => r.kind === 'sermon');
-  const labels = sermons.flatMap((r) => r.labels);
   const minutes = (sec: number): string => `${(sec / 60).toFixed(1)} min`;
   const sum = (xs: number[]): number => xs.reduce((a, b) => a + b, 0);
+  const labels = f.recordings.flatMap((r) => r.labels);
+  const segSec = (kind: string): number =>
+    sum(
+      f.recordings.flatMap((r) =>
+        r.segments.filter((s) => s.kind === kind).map((s) => s.toSec - s.fromSec),
+      ),
+    );
   const rt = f.recordings.flatMap((r) => (r.referenceTranscript ? [r.referenceTranscript] : []));
   return [
     `Citation phrases:        ${f.phrases.length}  (${tally(f.phrases, (p) => p.category)})`,
@@ -30,6 +35,7 @@ export function summarize(f: Fixtures): string[] {
     `Text negatives:          ${f.negatives.length}  (${tally(f.negatives, (n) => `${n.source}/${n.expect}`)})`,
     `Versification:           ${Object.keys(f.versification.chapterCounts).length} books, ${f.versification.mapping.length} mapping cases, ${f.versification.presence.length} presence cases, ${[...f.versification.mapping, ...f.versification.presence].filter((c) => !c.verified).length} still unverified`,
     `Recordings:              ${f.recordings.length}  (${tally(f.recordings, (r) => r.kind)}), ${minutes(sum(f.recordings.map((r) => r.durationSec)))}`,
+    `  segments marked:       sermon ${minutes(segSec('sermon'))}, worship ${minutes(segSec('worship'))}, announcements ${minutes(segSec('announcement'))}`,
     `Labelled citations:      ${labels.length} of ${CITATION_TARGET} target  (${tally(labels, (l) => `${l.lang}/${l.kind}`)})`,
     `Reference transcripts:   ${rt.length}, ${minutes(sum(rt.map((t) => t.toSec - t.fromSec)))}`,
   ];

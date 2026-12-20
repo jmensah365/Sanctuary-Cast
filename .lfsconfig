@@ -1,0 +1,3 @@
+[lfs]
+	# Clones skip the fixture audio; `pnpm assets` downloads it on demand.
+	fetchexclude = fixtures-audio/**

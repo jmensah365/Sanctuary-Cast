@@ -1,4 +1,38 @@
 {
-  "$comment": "Sermon, worship and announcement recordings. Audio is 16 kHz mono WAV, listed in tools/fetch-assets/assets.manifest.json by assetId (never in Git). labels: CSV of spoken citations (recordings/labels). referenceTranscript: hand-checked text for WER (recordings/transcripts). kind 'worship' and 'announcement' are the negative set. Permission from the church is required before a recording is added.",
-  "recordings": []
+  "$comment": "Recordings in the corpus. Audio is 16 kHz mono WAV listed in tools/fetch-assets/assets.manifest.json by assetId (Git LFS, never checked out by default). kind 'service' is a whole service; its 'segments' mark the sermon, worship and announcement parts (seconds from the start). Worship and announcement segments are the negative set. labels: recordings/labels/<id>.csv, times from the start of the recording. Permission from the church is required before a recording is added (given for these, 2026-12-20).",
+  "recordings": [
+    {
+      "id": "service-2026-11-22",
+      "kind": "service",
+      "title": "Sunday Service - 11/22/2026",
+      "date": "2026-11-22",
+      "lang": "mixed",
+      "durationSec": 5095.0,
+      "assetId": "service-2026-11-22-wav",
+      "source": "https://youtube.com/live/kdxzNvOtTgQ",
+      "segments": []
+    },
+    {
+      "id": "service-2026-11-29",
+      "kind": "service",
+      "title": "Sunday Service - 11/29/2026",
+      "date": "2026-11-29",
+      "lang": "mixed",
+      "durationSec": 6800.1,
+      "assetId": "service-2026-11-29-wav",
+      "source": "https://youtube.com/live/ktSP37LrVoQ",
+      "segments": []
+    },
+    {
+      "id": "service-2026-12-13",
+      "kind": "service",
+      "title": "Sunday Service - 12/13/2026",
+      "date": "2026-12-13",
+      "lang": "mixed",
+      "durationSec": 6310.1,
+      "assetId": "service-2026-12-13-wav",
+      "source": "https://youtube.com/live/fKRjkQtzOEY",
+      "segments": []
+    }
+  ]
 }

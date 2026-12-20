@@ -76,7 +76,14 @@ export interface VersificationPresence {
   notes?: string;
 }
 
-export const RECORDING_KINDS = ['sermon', 'worship', 'announcement'] as const;
+export const RECORDING_KINDS = ['service', 'sermon', 'worship', 'announcement'] as const;
+export const SEGMENT_KINDS = ['sermon', 'worship', 'announcement', 'other'] as const;
+
+export interface Segment {
+  kind: (typeof SEGMENT_KINDS)[number];
+  fromSec: number;
+  toSec: number;
+}
 export type RecordingKind = (typeof RECORDING_KINDS)[number];
 export const LABEL_KINDS = ['explicit', 'context', 'allusion'] as const;
 
@@ -97,6 +104,9 @@ export interface Recording {
   lang: LangCode | 'mixed';
   durationSec: number;
   assetId: string;
+  source?: string;
+  /** For kind 'service': where the sermon, worship and announcements are. */
+  segments: Segment[];
   labels: CitationLabel[];
   referenceTranscript?: { text: string; fromSec: number; toSec: number };
 }
@@ -327,7 +337,26 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
     const labels: CitationLabel[] = [];
     const labelFile = `recordings/labels/${id}.csv`;
     const hasLabels = existsSync(path.join(dir, labelFile));
-    if (hasLabels && kind !== 'sermon') {
+    const segments: Segment[] = [];
+    let lastEnd = 0;
+    for (const [i, seg] of ((r['segments'] as Partial<Segment>[] | undefined) ?? []).entries()) {
+      const where = `segment ${i + 1}`;
+      const { kind: sk, fromSec, toSec } = seg;
+      if (!sk || !(SEGMENT_KINDS as readonly string[]).includes(sk))
+        err(mFile, id, `${where}: unknown kind "${sk}"`);
+      else if (typeof fromSec !== 'number' || typeof toSec !== 'number' || !(toSec > fromSec))
+        err(mFile, id, `${where}: toSec must be after fromSec`);
+      else if (fromSec < lastEnd)
+        err(mFile, id, `${where}: segments must be in order and not overlap`);
+      else if (toSec > durationSec) err(mFile, id, `${where}: ends past the end of the recording`);
+      else {
+        segments.push({ kind: sk, fromSec, toSec });
+        lastEnd = toSec;
+      }
+    }
+    if (kind !== 'service' && segments.length > 0)
+      err(mFile, id, 'only service recordings have segments');
+    if (hasLabels && (kind === 'worship' || kind === 'announcement')) {
       err(mFile, id, 'negative recordings (worship, announcement) must not have citation labels');
     } else if (hasLabels) {
       let last = -1;
@@ -383,6 +412,8 @@ export function loadFixtures(opts: LoadOptions = {}): LoadResult {
       lang: lang as Recording['lang'],
       durationSec,
       assetId,
+      ...(typeof r['source'] === 'string' ? { source: r['source'] } : {}),
+      segments,
       labels,
       ...(referenceTranscript ? { referenceTranscript } : {}),
     });
