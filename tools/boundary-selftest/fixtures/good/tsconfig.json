@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "paths": {
+      "@sanctuary-cast/contracts": ["./packages/contracts/src/index.ts"],
+      "@sanctuary-cast/kernel": ["./packages/kernel/src/index.ts"],
+      "@sanctuary-cast/store": ["./packages/store/src/index.ts"]
+    }
+  }
+}

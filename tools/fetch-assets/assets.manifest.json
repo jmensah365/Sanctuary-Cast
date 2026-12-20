@@ -1,0 +1,4 @@
+{
+  "$comment": "Large files (audio fixtures, ONNX/whisper models, Bible sources) are downloaded here, never committed. Each entry: id, url, sha256, dest (relative to .assets/). Filled from step 1 on.",
+  "assets": []
+}

@@ -1,0 +1,14 @@
+packages:
+  - apps/*
+  - packages/*
+  - spikes/*
+
+# Flat node_modules so electron-builder and native modules (better-sqlite3,
+# onnxruntime-node) package cleanly. See docs/02-repo-layout.md.
+nodeLinker: hoisted
+
+# Only these dependencies may run install scripts.
+allowBuilds:
+  better-sqlite3: true
+  electron: true
+  electron-winstaller: false # Squirrel installer, unused (we build NSIS)

@@ -1,0 +1,17 @@
+{
+  "name": "@sanctuary-cast/desktop",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Electron app: main (control plane), engine worker, maintenance process, operator console and output windows. Wired up from step 7.",
+  "dependencies": {
+    "@sanctuary-cast/contracts": "workspace:*",
+    "@sanctuary-cast/kernel": "workspace:*",
+    "@sanctuary-cast/scripture": "workspace:*",
+    "@sanctuary-cast/service": "workspace:*",
+    "@sanctuary-cast/output": "workspace:*",
+    "@sanctuary-cast/store": "workspace:*",
+    "@sanctuary-cast/asr": "workspace:*",
+    "@sanctuary-cast/ui-kit": "workspace:*"
+  }
+}

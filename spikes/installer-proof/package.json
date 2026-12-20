@@ -1,0 +1,55 @@
+{
+  "name": "@sanctuary-cast/installer-proof",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Throwaway step 0 spike: proves an Electron app with a native module (better-sqlite3) packages into a per-user NSIS installer. Delete once step 11 reuses its setup.",
+  "author": "Sanctuary Cast",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never",
+    "dist:dir": "electron-builder --dir --publish never"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "org.sanctuarycast.installerproof",
+    "productName": "Sanctuary Cast Installer Proof",
+    "files": [
+      "main.cjs",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "npmRebuild": false,
+    "asarUnpack": [
+      "**/*.node"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "sanctuary-cast-installer-proof-${version}-setup.${ext}"
+    },
+    "linux": {
+      "target": [
+        "dir"
+      ]
+    }
+  }
+}

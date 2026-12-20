@@ -1,0 +1,14 @@
+{
+  "name": "@sanctuary-cast/test-fixtures",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Recorded transcripts, audio manifests and golden files.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@sanctuary-cast/contracts": "workspace:*",
+    "@sanctuary-cast/kernel": "workspace:*"
+  }
+}

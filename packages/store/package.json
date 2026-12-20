@@ -1,0 +1,14 @@
+{
+  "name": "@sanctuary-cast/store",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SQLite adapter: better-sqlite3 + Drizzle, migrations, WAL, read-only readers, maintenance jobs.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@sanctuary-cast/contracts": "workspace:*",
+    "@sanctuary-cast/kernel": "workspace:*"
+  }
+}

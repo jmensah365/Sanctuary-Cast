@@ -1,0 +1,10 @@
+{
+  "name": "@sanctuary-cast/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Event types and versions, port interfaces, RPC types, zod schemas, IDs. No dependencies.",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
