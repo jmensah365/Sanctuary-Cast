@@ -1,4 +1,23 @@
 {
-  "$comment": "Large files (audio fixtures, ONNX/whisper models, Bible sources) are downloaded here, never committed. Each entry: id, url, sha256, dest (relative to .assets/). Filled from step 1 on.",
-  "assets": []
+  "$comment": "Large files (audio fixtures, models, Bible sources) are downloaded into .assets/, never checked out by default. Fixture audio lives in Git LFS under fixtures-audio/ (skipped on clone by .lfsconfig) and is fetched here from its LFS media URL. Each entry: id, url, sha256, dest (relative to .assets/).",
+  "assets": [
+    {
+      "id": "service-2026-11-22-wav",
+      "url": "https://media.githubusercontent.com/media/jmensah365/Sanctuary-Cast/main/fixtures-audio/service-2026-11-22.wav",
+      "sha256": "6216a415a783dbfaa8f51f1d68a9945f688489ae201e1afe4bf25125015b6b4b",
+      "dest": "audio/service-2026-11-22.wav"
+    },
+    {
+      "id": "service-2026-11-29-wav",
+      "url": "https://media.githubusercontent.com/media/jmensah365/Sanctuary-Cast/main/fixtures-audio/service-2026-11-29.wav",
+      "sha256": "ee22221a6703befd6059b113bf9baa38899feb0a938b9a621e70de5ca66d20c4",
+      "dest": "audio/service-2026-11-29.wav"
+    },
+    {
+      "id": "service-2026-12-13-wav",
+      "url": "https://media.githubusercontent.com/media/jmensah365/Sanctuary-Cast/main/fixtures-audio/service-2026-12-13.wav",
+      "sha256": "638494062efa8126542bad9505147bee1abf0fd4d3ae45744e13c3af9c5a51c9",
+      "dest": "audio/service-2026-12-13.wav"
+    }
+  ]
 }

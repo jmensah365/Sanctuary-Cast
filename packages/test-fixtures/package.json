@@ -10,5 +10,9 @@
   "dependencies": {
     "@sanctuary-cast/contracts": "workspace:*",
     "@sanctuary-cast/kernel": "workspace:*"
-  }
+  },
+  "files": [
+    "src",
+    "data"
+  ]
 }

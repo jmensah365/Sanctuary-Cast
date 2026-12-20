@@ -1,0 +1,21 @@
+id,text,source,expect,notes
+N001,we have twenty three new members joining us this month,announcement,none,number with no book
+N002,mark your calendars for the sixth of january,announcement,none,book name as a verb
+N003,john will lead us in three songs this morning,announcement,none,person named John followed by a number
+N004,first service starts at eight thirty and second service at eleven,announcement,none,ordinals and times
+N005,the job fair is on the twelfth in the main hall,announcement,none,Job as a common noun
+N006,small acts of kindness go a long way,announcement,none,Acts as a common noun
+N007,please give generously in the second offering,announcement,none,ordinal with no book
+N008,our youth retreat runs from the fourteenth to the sixteenth,announcement,none,range of numbers with no book
+N009,ruth and james are celebrating forty years of marriage,announcement,none,two people named after books plus a number
+N010,the choir will sing hymn number three hundred and twelve,announcement,none,hymn numbers are not verses
+N011,daniel's birthday is on the twenty first,announcement,none,person named Daniel
+N012,the bus leaves at seven fifteen from the church gate,announcement,none,time that sounds like chapter and verse
+N013,you are worthy of all the praise one two three,worship,none,song lyric with counting (original line)
+N014,we lift our hands and sing again and again,worship,none,lyric with no numbers (original line)
+N015,a thousand times i will say your name,worship,none,large number in a lyric (original line)
+N016,call our children's ministry on oh two four five six seven,announcement,none,phone number
+N017,next week we look at psalm twenty three,announcement,gated,real citation in an announcement: must not show while the item is not a sermon (FR-29)
+N018,the bible study on thursday covers romans chapter eight,announcement,gated,real citation in an announcement: must not show while not listening (FR-29)
+N019,peter and paul are on the usher team today,announcement,none,people named after books
+N020,we raised two thousand and five hundred cedis for the building fund,announcement,none,money amounts

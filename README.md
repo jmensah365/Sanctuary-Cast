@@ -22,6 +22,7 @@ pnpm check          # format check, lint (ESLint + module boundaries), type-chec
 | `pnpm typecheck`       | `tsc` in strict mode over every package                                               |
 | `pnpm test`            | Vitest unit tests                                                                     |
 | `pnpm format`          | Prettier                                                                              |
+| `pnpm eval:fixtures`   | Load and validate every test fixture, print counts                                    |
 | `pnpm assets`          | Download large files (models, audio fixtures) into `.assets/` and check their SHA-256 |
 | `pnpm spike:installer` | Build the step 0 installer proof (Windows)                                            |
 

@@ -1,6 +1,7 @@
 // Downloads large assets listed in assets.manifest.json into .assets/ and checks their SHA-256.
 // Usage: node tools/fetch-assets/fetch-assets.ts [--verify] [--manifest <file>] [--out <dir>]
 //   --verify  only check files already on disk; download nothing.
+//   --check   only validate the manifest itself (used in CI, which does not download assets).
 import { createHash } from 'node:crypto';
 import { createReadStream, existsSync } from 'node:fs';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
@@ -105,6 +106,10 @@ async function main(argv: string[]): Promise<number> {
   const manifestPath = arg('--manifest') ?? path.join(here, 'assets.manifest.json');
   const outDir = arg('--out') ?? path.resolve(here, '../../.assets');
   const manifest = parseManifest(JSON.parse(await readFile(manifestPath, 'utf8')));
+  if (argv.includes('--check')) {
+    console.log(`manifest ok: ${manifest.assets.length} assets listed`);
+    return 0;
+  }
   const results = await fetchAssets(manifest, outDir, { verifyOnly: argv.includes('--verify') });
   for (const r of results) {
     console.log(`${r.status.padEnd(10)} ${r.id}${'detail' in r ? `  (${r.detail})` : ''}`);
