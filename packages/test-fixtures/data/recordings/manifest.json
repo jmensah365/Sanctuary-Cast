@@ -46,6 +46,11 @@
           "fromSec": 4712,
           "toSec": 5095
         }
+      ],
+      "asrTranscripts": [
+        {
+          "file": "service-2026-11-22.whisper-v4.json"
+        }
       ]
     },
     {
@@ -113,6 +118,11 @@
           "fromSec": 6626,
           "toSec": 6800
         }
+      ],
+      "asrTranscripts": [
+        {
+          "file": "service-2026-11-29.whisper-v4.json"
+        }
       ]
     },
     {
@@ -175,7 +185,12 @@
         "file": "service-2026-12-13-0957-1907.txt",
         "fromSec": 3420,
         "toSec": 4020
-      }
+      },
+      "asrTranscripts": [
+        {
+          "file": "service-2026-12-13.whisper-v4.json"
+        }
+      ]
     }
   ]
 }

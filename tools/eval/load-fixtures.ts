@@ -38,6 +38,7 @@ export function summarize(f: Fixtures): string[] {
     `  segments marked:       sermon ${minutes(segSec('sermon'))}, worship ${minutes(segSec('worship'))}, announcements ${minutes(segSec('announcement'))}`,
     `Labelled citations:      ${labels.length} of ${CITATION_TARGET} target  (${tally(labels, (l) => `${l.lang}/${l.kind}`)})`,
     `Reference transcripts:   ${rt.length}, ${minutes(sum(rt.map((t) => t.toSec - t.fromSec)))}`,
+    `ASR transcripts:         ${f.recordings.reduce((n, r) => n + r.asrTranscripts.length, 0)}, ${sum(f.recordings.flatMap((r) => r.asrTranscripts.map((a) => a.cues.length)))} cues (machine output, not hand-checked)`,
   ];
 }
 

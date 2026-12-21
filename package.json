@@ -23,11 +23,13 @@
     "assets:verify": "node tools/fetch-assets/fetch-assets.ts --verify",
     "assets:check": "node tools/fetch-assets/fetch-assets.ts --check",
     "spike:installer": "pnpm --filter @sanctuary-cast/installer-proof run dist",
-    "eval:fixtures": "node tools/eval/load-fixtures.ts"
+    "eval:fixtures": "node tools/eval/load-fixtures.ts",
+    "eval:ref": "node tools/eval/ref-eval.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@sanctuary-cast/contracts": "workspace:*",
+    "@sanctuary-cast/scripture": "workspace:*",
     "@sanctuary-cast/test-fixtures": "workspace:*",
     "@types/node": "^24.0.0",
     "dependency-cruiser": "^18.9.1",

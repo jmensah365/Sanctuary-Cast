@@ -191,6 +191,9 @@ importers:
       '@sanctuary-cast/contracts':
         specifier: workspace:*
         version: link:packages/contracts
+      '@sanctuary-cast/scripture':
+        specifier: workspace:*
+        version: link:packages/scripture
       '@sanctuary-cast/test-fixtures':
         specifier: workspace:*
         version: link:packages/test-fixtures

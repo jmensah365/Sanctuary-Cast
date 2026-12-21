@@ -4,8 +4,9 @@ Adapter or wiring module: may import `contracts`, `kernel` and npm packages, but
 
 Import it as `@sanctuary-cast/scripture/data`; deep imports are blocked.
 
-- **Ports:** to be written at .
-- **Emits:** to be written at .
-- **Consumes:** to be written at .
+Plain data, the seed for the `versification`, `verse_map` and `book_alias` tables ([docs/04](../../../../docs/04-data-model.md)):
 
-See [docs/03-module-contracts.md](../../../../docs/03-module-contracts.md).
+- `BOOKS`: the 66 books, canonical order, names and chapter counts, and which names are also common names or words.
+- `BOOK_ALIASES`: spoken names, variants, mis-hearings and written abbreviations. Numbered books are listed by base name with an ordinal.
+- `KJV_VERSES`, `SCHEMES`, `TRANSLATION_SCHEMES`: verses per chapter. KJV, ASV, WEB, BSB and NKJV all use the `kjv` scheme for now; differences are checked against the source files at import (step 6).
+- `VERSE_MAP`: rows from other schemes to the canonical one (none yet).
