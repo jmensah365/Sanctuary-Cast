@@ -1,5 +1,7 @@
 // Rule-by-rule tests for the reference parser, with the real tables.
 import type { VerseRef } from '@sanctuary-cast/contracts';
+import { BOOKS, BOOK_ALIASES, KJV_SCHEME } from '@sanctuary-cast/scripture/data';
+import { createRefParser } from '@sanctuary-cast/scripture/ref';
 import { formatRef, parseRef } from '@sanctuary-cast/test-fixtures';
 import { describe, expect, it } from 'vitest';
 import { parser } from './ref-eval.ts';
@@ -37,6 +39,68 @@ describe('book names', () => {
     expect(first('romans eight twenty eight')?.confidence).toBe(0.95);
     expect(first('romance eight twenty eight')?.confidence).toBeLessThanOrEqual(0.7);
     expect(first('isiah forty thirty one')?.confidence).toBeLessThanOrEqual(0.7);
+  });
+});
+
+describe('punctuation between the book and its numbers', () => {
+  it.each(['John. 3:16', 'John! 3:16', 'John: 3:16', 'John, 3:16', 'Rom. 8:28'])('%s', (text) =>
+    expect(refs(text).map((r) => r.split(':')[0])).toEqual([
+      text.startsWith('Rom') ? 'ROM 8' : 'JHN 3',
+    ]),
+  );
+
+  it('does not join a book to numbers in the next sentence', () => {
+    expect(refs('we will read from Romans. 5 people came forward')).toEqual([]);
+  });
+});
+
+describe('verse_map', () => {
+  // A scheme where Psalm 51's two-verse title is numbered: local 51:1-2 have no canonical verse,
+  // and local 51:3 is canonical 51:1.
+  const scheme = {
+    id: 'hebrew',
+    verses: {
+      ...KJV_SCHEME.verses,
+      PSA: [...(KJV_SCHEME.verses.PSA ?? [])].map((n, i) => (i === 50 ? 21 : n)),
+    },
+  };
+  const p = createRefParser({
+    books: BOOKS,
+    aliases: BOOK_ALIASES,
+    scheme,
+    verseMap: [
+      { scheme: 'hebrew', book: 'PSA', chapter: 51, verse: 1, canonical: null },
+      { scheme: 'hebrew', book: 'PSA', chapter: 51, verse: 2, canonical: null },
+      {
+        scheme: 'hebrew',
+        book: 'PSA',
+        chapter: 51,
+        verse: 3,
+        canonical: { book: 'PSA', chapter: 51, verse: 1 },
+      },
+      {
+        scheme: 'hebrew',
+        book: 'PSA',
+        chapter: 51,
+        verse: 21,
+        canonical: { book: 'PSA', chapter: 51, verse: 19 },
+      },
+    ],
+  });
+  const one = (text: string) => p.parse(text).map((h) => [formatRef(h.local), formatRef(h.ref)]);
+
+  it('maps local verses to canonical ones', () => {
+    expect(one('psalm fifty one three')).toEqual([['PSA 51:3', 'PSA 51:1']]);
+    expect(one('psalm fifty one three to twenty one')).toEqual([['PSA 51:3-21', 'PSA 51:1-19']]);
+  });
+
+  it('rejects a verse whose verse_map row says it has no canonical verse', () => {
+    expect(one('psalm fifty one one')).toEqual([]);
+    expect(one('psalm fifty one two to five')).toEqual([]);
+  });
+
+  it('keeps verses with no row as they are', () => {
+    expect(one('psalm twenty three one')).toEqual([['PSA 23:1', 'PSA 23:1']]);
   });
 });
 

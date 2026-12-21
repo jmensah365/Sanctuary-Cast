@@ -177,22 +177,45 @@ export function createRefParser(cfg: RefParserConfig): RefParser {
       if (r.end.chapter < r.chapter || (r.end.chapter === r.chapter && r.end.verse <= r.verse))
         return false;
     }
-    return true;
+    return canonical(r) !== null;
   }
 
-  function canonical(r: VerseRef): VerseRef {
+  /**
+   * The canonical form of a local reference, or null when a verse_map row says a verse it names
+   * has no canonical verse (a Hebrew psalm title, for example). Such references are rejected.
+   */
+  function canonical(r: VerseRef): VerseRef | null {
     if (toCanon.size === 0 || r.verse === undefined) return r;
-    const map = (ch: number, v: number): { chapter: number; verse: number; book: BookId } => {
-      const m = toCanon.get(`${r.book} ${ch}:${v}`);
-      return m ?? { book: r.book, chapter: ch, verse: v };
+    type Point = { chapter: number; verse: number; book: BookId };
+    const map = (ch: number, v: number): Point | null => {
+      const key = `${r.book} ${ch}:${v}`;
+      // No row: the verse has the same number in both schemes. A null row: it has none.
+      return toCanon.has(key)
+        ? (toCanon.get(key) ?? null)
+        : { book: r.book, chapter: ch, verse: v };
     };
     const start = map(r.chapter, r.verse);
+    if (!start) return null;
     const out: VerseRef = { book: start.book, chapter: start.chapter, verse: start.verse };
     if (r.end) {
       const e = map(r.end.chapter, r.end.verse);
+      if (!e || e.book !== start.book) return null;
       out.end = { chapter: e.chapter, verse: e.verse };
     }
     return out;
+  }
+
+  /**
+   * Skips punctuation between a book name and its numbers: "John: 3:16", and "John. 3:16" or
+   * "John! 3:16" when a written C:V follows (so "...in Romans. 5 people came" stays plain text).
+   */
+  function afterPunctuation(tokens: readonly Token[], j: number): number {
+    const t = tokens[j]?.t;
+    const next = tokens[j + 1];
+    if (t === ':' && next?.num) return j + 1;
+    if (t === '|' && next?.digits && tokens[j + 2]?.t === ':' && tokens[j + 3]?.digits)
+      return j + 1;
+    return j;
   }
 
   /** Scans the elements of a reference tail (numbers and keywords) from token j. */
@@ -567,7 +590,7 @@ export function createRefParser(cfg: RefParserConfig): RefParser {
         const held =
           lastNum && tokens.slice(end).every((t) => t.num !== undefined || EXTENDERS.has(t.t));
         const hit: RefHit = {
-          ref: canonical(local),
+          ref: canonical(local) ?? local,
           local,
           pattern,
           confidence: Math.max(0, Math.min(1, Math.round(conf * 1000) / 1000)),
@@ -613,7 +636,7 @@ export function createRefParser(cfg: RefParserConfig): RefParser {
         // 1. A book name followed by numbers.
         const m = matcher.match(tokens, i);
         if (m) {
-          const els = scanTail(tokens, m.end);
+          const els = scanTail(tokens, afterPunctuation(tokens, m.end));
           const c = els.length > 0 ? interpret(els, m.book, {}, stopAt) : null;
           if (c) {
             finish(c.local, c.pattern, m.start, c.endTok, confFor(c, m, m.start, c.endTok), false);

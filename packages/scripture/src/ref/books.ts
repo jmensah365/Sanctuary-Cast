@@ -102,8 +102,11 @@ export function createBookMatcher(aliases: readonly BookAlias[]): BookMatcher {
   for (const list of byFirst.values()) list.sort((x, y) => y.words.length - x.words.length);
 
   /** "C:V" written with digits right after position j: the only place abbreviations count. */
-  const writtenRefAt = (tokens: readonly Token[], j: number): boolean =>
-    tokens[j]?.digits === true && tokens[j + 1]?.t === ':' && tokens[j + 2]?.digits === true;
+  const writtenRefAt = (tokens: readonly Token[], at: number): boolean => {
+    // "Rom. 8:28", "Rom: 8:28": one punctuation mark may sit between the abbreviation and C:V.
+    const j = tokens[at]?.t === '|' || tokens[at]?.t === ':' ? at + 1 : at;
+    return tokens[j]?.digits === true && tokens[j + 1]?.t === ':' && tokens[j + 2]?.digits === true;
+  };
 
   /** Longest alias starting at j for the given ordinal (0 = unnumbered). */
   function aliasAt(
